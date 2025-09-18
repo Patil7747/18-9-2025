@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Registration Form</title>
+  <style>
+    body {
+      background-color: rgb(98, 106, 106);
+      font-family: Arial, sans-serif;
+    }
+    .form-container {
+      border: 2px solid black;
+      width: 600px;
+      margin: auto;
+      padding: 20px;
+      background-color: #ffffff;
+    }
+    h2 {
+      text-align: center;
+      text-decoration: underline;
+    }
+    label {
+      display: inline-block;
+      width: 150px;
+      margin-bottom: 5px;
+    }
+    input, select {
+      margin-bottom: 5px;
+    }
+    .btn {
+      margin-top: 10px;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-left: 150px;
+      display: block;
+    }
+  </style>
+  <script>
+    function clearErrors() {
+      let errors = document.getElementsByClassName("error");
+      for (let i = 0; i < errors.length; i++) {
+        errors[i].innerHTML = "";
+      }
+    }
+
+    function validateForm() {
+      clearErrors();
+      let valid = true;
+
+      let name = document.forms["regForm"]["name"].value;
+      let father = document.forms["regForm"]["father"].value;
+      let mother = document.forms["regForm"]["mother"].value;
+      let phone = document.forms["regForm"]["phone"].value;
+      let email = document.forms["regForm"]["email"].value;
+      let dob = document.forms["regForm"]["dob"].value;
+      let address = document.forms["regForm"]["address"].value;
+      let blood = document.forms["regForm"]["blood"].value;
+      let photo = document.forms["regForm"]["photo"].value;
+
+      // Name check (letters and spaces only)
+      let namePattern = /^[A-Za-z\s]+$/;
+      if (name == "" || !namePattern.test(name)) {
+        document.getElementById("nameError").innerHTML = "Name should contain only letters and spaces!";
+        valid = false;
+      }
+      if (father == "" || !namePattern.test(father)) {
+        document.getElementById("fatherError").innerHTML = "Father's name should contain only letters and spaces!";
+        valid = false;
+      }
+      if (mother == "" || !namePattern.test(mother)) {
+        document.getElementById("motherError").innerHTML = "Mother's name should contain only letters and spaces!";
+        valid = false;
+      }
+
+      // Phone check (10 digits)
+      let phonePattern = /^[0-9]{10}$/;
+      if (!phonePattern.test(phone)) {
+        document.getElementById("phoneError").innerHTML = "Phone number must be exactly 10 digits!";
+        valid = false;
+      }
+
+      // Email check (custom validation only)
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (email == "") {
+        document.getElementById("emailError").innerHTML = "Email is required!";
+        valid = false;
+      } else if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerHTML = "Enter a valid email address (example@domain.com)!";
+        valid = false;
+      }
+
+      // Gender check
+      if (!document.querySelector('input[name="gender"]:checked')) {
+        document.getElementById("genderError").innerHTML = "Please select your gender!";
+        valid = false;
+      }
+
+      // DOB check
+      if (dob == "") {
+        document.getElementById("dobError").innerHTML = "Date of Birth is required!";
+        valid = false;
+      }
+
+      // Address check
+      if (address == "") {
+        document.getElementById("addressError").innerHTML = "Address is required!";
+        valid = false;
+      }
+
+      // Blood group check
+      if (blood == "Select") {
+        document.getElementById("bloodError").innerHTML = "Please select your blood group!";
+        valid = false;
+      }
+
+      // Department check
+      if (!document.querySelector('input[name="dept"]:checked')) {
+        document.getElementById("deptError").innerHTML = "Please select a department!";
+        valid = false;
+      }
+
+      // Course check
+      if (!document.querySelector('input[name="course"]:checked')) {
+        document.getElementById("courseError").innerHTML = "Please select at least one course!";
+        valid = false;
+      }
+
+      if (photo == "") {
+        document.getElementById("photoError").innerHTML = "Please upload a photo!";
+        valid = false;
+      } else {
+        let ext = photo.substring(photo.lastIndexOf('.') + 1).toLowerCase();
+        if (!(ext == "jpg" || ext == "jpeg" || ext == "png")) {
+          document.getElementById("photoError").innerHTML = "Upload a valid JPG/PNG photo!";
+          valid = false;
+        } else {
+          document.getElementById("photoError").innerHTML = ""; 
+        }
+      }
+
+      if (valid) {
+        alert("Form submitted successfully!");
+      }
+
+      return valid;
+    }
+  </script>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Student Registration Form</h2>
+    <form name="regForm" onsubmit="return validateForm()">
+      <label>Name :</label>
+      <input type="text" name="name" placeholder="Enter full name">
+      <span id="nameError" class="error"></span><br>
+
+      <label>Father's Name :</label>
+      <input type="text" name="father">
+      <span id="fatherError" class="error"></span><br>
+
+      <label>Mother's Name :</label>
+      <input type="text" name="mother">
+      <span id="motherError" class="error"></span><br>
+
+      <label>Phone Number :</label>
+      <input type="text" name="phone" placeholder="10 digit number">
+      <span id="phoneError" class="error"></span><br>
+
+      <label>Email :</label>
+      <input type="text" name="email" placeholder="example@domain.com">
+      <span id="emailError" class="error"></span><br>
+
+      <label>Gender :</label>
+      <input type="radio" name="gender" value="Male">Male
+      <input type="radio" name="gender" value="Female">Female
+      <input type="radio" name="gender" value="Other">Other
+      <span id="genderError" class="error"></span><br>
+
+      <label>Date Of Birth :</label>
+      <input type="date" name="dob">
+      <span id="dobError" class="error"></span><br>
+
+      <label>Address :</label>
+      <input type="text" name="address" placeholder="Street:- House:- Road:-">
+      <span id="addressError" class="error"></span><br>
+
+      <label>Blood Group :</label>
+      <select name="blood">
+        <option>Select</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>O+</option>
+        <option>O-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+      </select>
+      <span id="bloodError" class="error"></span><br>
+
+      <label>Department :</label>
+      <input type="radio" name="dept" value="CSE">CSE
+      <input type="radio" name="dept" value="EEE">EEE
+      <input type="radio" name="dept" value="BBA">BBA
+      <span id="deptError" class="error"></span><br>
+
+      <label>Course :</label>
+      <input type="checkbox" name="course" value="C">C
+      <input type="checkbox" name="course" value="C++">C++
+      <input type="checkbox" name="course" value="Java">Java
+      <input type="checkbox" name="course" value="AI">AI
+      <input type="checkbox" name="course" value="ML">Machine learning
+      <input type="checkbox" name="course" value="Robotics">Robotics
+      <span id="courseError" class="error"></span><br>
+
+      <label>Photo :</label>
+      <input type="file" name="photo">
+      <span id="photoError" class="error"></span><br>
+
+      <input type="submit" value="Submit" class="btn">
+      <input type="reset" value="Reset" class="btn">
+    </form>
+  </div>
+</body>
+</html>
+

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register Form</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #dfeaf4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .register-box {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+
+    .register-box h2 {
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .register-box h2:before,
+    .register-box h2:after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 40%;
+      height: 1px;
+      background: #ccc;
+    }
+    .register-box h2:before { left: 0; }
+    .register-box h2:after { right: 0; }
+
+    .register-box p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .register-box input[type="text"],
+    .register-box input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .register-box input.error-border {
+      border-color: red;
+    }
+
+    .name-group {
+      display: flex;
+      gap: 10px;
+    }
+    .name-group input {
+      flex: 1;
+    }
+
+    .register-box label {
+      font-size: 13px;
+      display: block;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .register-box button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(#4CAF50, #3e8e41);
+      border: none;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .register-box button:hover {
+      opacity: 0.95;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+      text-align: left;
+      margin-top: -5px;
+      margin-bottom: 8px;
+    }
+
+    .signin {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    .signin a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    .signin a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-box">
+    <h2>Register</h2>
+    <p>Create your account. It’s free and only takes a minute.</p>
+    <form id="registerForm" novalidate>
+      <div class="name-group">
+        <input type="text" id="firstName" placeholder="First Name">
+        <input type="text" id="lastName" placeholder="Last Name">
+      </div>
+      <div id="firstNameError" class="error"></div>
+      <div id="lastNameError" class="error"></div>
+
+      <input type="text" id="email" placeholder="Email">
+      <div id="emailError" class="error"></div>
+
+      <input type="password" id="password" placeholder="Password">
+      <div id="passwordError" class="error"></div>
+
+      <input type="password" id="confirmPassword" placeholder="Confirm Password">
+      <div id="confirmPasswordError" class="error"></div>
+
+      <label>
+        <input type="checkbox" id="terms"> I accept the <a href="#">Terms of Use</a> & <a href="#">Privacy Policy</a>.
+      </label>
+      <div id="termsError" class="error"></div>
+
+      <button type="submit">Register Now</button>
+    </form>
+    <div class="signin">
+      Already have an account? <a href="#">Sign in</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      
+      document.querySelectorAll(".error").forEach(el => el.textContent = "");
+      document.querySelectorAll("input").forEach(el => el.classList.remove("error-border"));
+
+      
+      let firstName = document.getElementById("firstName").value.trim();
+      if (!/^[A-Za-z\s]{3,}$/.test(firstName)) {
+        document.getElementById("firstNameError").textContent = "First name must be at least 3 letters.";
+        document.getElementById("firstName").classList.add("error-border");
+        valid = false;
+      }
+
+      
+      let lastName = document.getElementById("lastName").value.trim();
+      if (!/^[A-Za-z\s]{3,}$/.test(lastName)) {
+        document.getElementById("lastNameError").textContent = "Last name must be at least 3 letters.";
+        document.getElementById("lastName").classList.add("error-border");
+        valid = false;
+      }
+      
+
+      let email = document.getElementById("email").value.trim();
+      let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        document.getElementById("emailError").textContent = "Enter a valid email address.";
+        document.getElementById("email").classList.add("error-border");
+        valid = false;
+      }
+
+      
+      let password = document.getElementById("password").value;
+      let passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+      if (!passwordPattern.test(password)) {
+        document.getElementById("passwordError").textContent = "Password must be 8+ chars with uppercase, lowercase, number, special char.";
+        document.getElementById("password").classList.add("error-border");
+        valid = false;
+      }
+
+      
+      let confirmPassword = document.getElementById("confirmPassword").value;
+      if (confirmPassword === "") {
+        document.getElementById("confirmPasswordError").textContent = "Please confirm your password.";
+        document.getElementById("confirmPassword").classList.add("error-border");
+        valid = false;
+      } else if (password !== confirmPassword) {
+        document.getElementById("confirmPasswordError").textContent = "Passwords do not match.";
+        document.getElementById("confirmPassword").classList.add("error-border");
+        valid = false;
+      }
+
+    
+      if (!document.getElementById("terms").checked) {
+        document.getElementById("termsError").textContent = "You must accept the terms.";
+        valid = false;
+      }
+
+      if (valid) {
+        alert("Registration successful!");
+        document.getElementById("registerForm").reset();
+      }
+    });
+  </script>
+</body>
+</html>
